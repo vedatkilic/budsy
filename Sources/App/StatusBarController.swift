@@ -17,7 +17,6 @@ final class StatusBarController {
     }
 
     private var statusItem: NSStatusItem?
-    private var hiddenReconnectActivity: NSObjectProtocol?
     private var panel: NSPanel?
     private var toast: NSPanel?
     private var toastDismiss: DispatchWorkItem?
@@ -34,11 +33,14 @@ final class StatusBarController {
     init(bluetooth: BluetoothManager) {
         self.bluetooth = bluetooth
         setupStatusItem()
-        // Settings changes show at once rather than on the next poll.
         NotificationCenter.default.addObserver(
             forName: UserDefaults.didChangeNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.refreshStatusItem() }
+            // AppKit can post this notification while changing status item
+            // visibility. Let that update finish before refreshing the item.
+            DispatchQueue.main.async { [weak self] in
+                self?.refreshStatusItem()
+            }
         }
     }
 
@@ -413,7 +415,7 @@ final class StatusBarController {
     }
 
     private func refreshStatusItem() {
-        guard let item = statusItem else { return }
+        guard let item = statusItem, let button = item.button else { return }
 
         // Never hide while the panel is up (the user would lose its anchor) or
         // during the first seconds after launch (the launch panel anchors
@@ -421,20 +423,8 @@ final class StatusBarController {
         let launching = Date().timeIntervalSince(launchDate) < 3
         let hide = MenuBarPreferences.hidesWhenDisconnected && !lastConnected
             && panel?.isVisible != true && !launching
-        // App Nap can throttle the reconnect timer while the item is hidden.
-        if hide, hiddenReconnectActivity == nil {
-            hiddenReconnectActivity = ProcessInfo.processInfo.beginActivity(
-                options: .userInitiatedAllowingIdleSystemSleep,
-                reason: "Reconnect Galaxy Buds while the menu bar icon is hidden"
-            )
-        } else if !hide, let activity = hiddenReconnectActivity {
-            ProcessInfo.processInfo.endActivity(activity)
-            hiddenReconnectActivity = nil
-        }
-
         if item.isVisible == hide { item.isVisible = !hide }
 
-        guard let button = item.button else { return }
         let text = lastConnected ? batteryText(for: lastStatus) : ""
         if button.image != nil {
             // The SF Symbol is always visible; show battery beside it when connected.
