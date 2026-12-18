@@ -180,3 +180,9 @@
 "Budsy %@ is available" = "Budsy %@ está disponible";
 "Download update" = "Descargar actualización";
 "Budsy is up to date." = "Budsy está actualizado.";
+
+/* Audio output */
+"Switch to Mac speakers" = "Cambiar a los altavoces del Mac";
+"When neither earbud is worn" = "Cuando no llevas ningún auricular";
+"Resume playback" = "Reanudar la reproducción";
+"When you take both earbuds out" = "Al quitarte los dos auriculares";

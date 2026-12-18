@@ -180,3 +180,9 @@
 "Budsy %@ is available" = "Budsy %@ が利用可能です";
 "Download update" = "アップデートをダウンロード";
 "Budsy is up to date." = "Budsy は最新です。";
+
+/* Audio output */
+"Switch to Mac speakers" = "Macのスピーカーに切り替え";
+"When neither earbud is worn" = "両方のイヤホンを外しているとき";
+"Resume playback" = "再生を再開";
+"When you take both earbuds out" = "両方のイヤホンを外したとき";

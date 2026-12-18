@@ -25,6 +25,7 @@ targets:
     dependencies:
       - sdk: IOBluetooth.framework
       - sdk: CoreBluetooth.framework
+      - sdk: CoreAudio.framework
       - sdk: ServiceManagement.framework
     settings:
       base:

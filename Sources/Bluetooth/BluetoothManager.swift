@@ -6,7 +6,9 @@ import Combine
 @Observable
 @MainActor
 final class BluetoothManager: NSObject, @unchecked Sendable {
-    var isConnected = false
+    var isConnected = false {
+        didSet { if !isConnected { wearRouter.reset() } }
+    }
     var isScanning = false
     var discoveredDevices: [DiscoveredDevice] = []
     var connectedModel: BudsModel?
@@ -109,6 +111,9 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// updater and forwards the device's FOTA messages to it.
     let firmware = FirmwareUpdater()
 
+    /// Sends the Mac's sound to its speakers while the buds aren't worn.
+    let wearRouter = WearAudioRouter()
+
     override init() {
         super.init()
         firmware.send = { [weak self] message in self?.sendMessage(message) }
@@ -141,6 +146,7 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
     /// for future connections.
     func startAutoConnect() {
         autoConnectArmed = true
+        wearRouter.start()
         loadCustomEqualizer()
         primeBluetoothPermission()
         if bluetoothReady { armConnectNotifications() }
@@ -1242,6 +1248,9 @@ final class BluetoothManager: NSObject, @unchecked Sendable {
         status.isRightWearing = status.placementRight == .wearing
         status.isLeftCharging = status.placementLeft.isInCase
         status.isRightCharging = status.placementRight.isInCase
+        wearRouter.update(
+            address: connectedDevice?.addressString,
+            left: status.placementLeft, right: status.placementRight)
     }
 
     private func parseExtendedStatusUpdate(_ payload: Data) {

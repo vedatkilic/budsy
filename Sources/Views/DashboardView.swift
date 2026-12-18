@@ -18,6 +18,8 @@ struct DashboardView: View {
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var menuBarDisplay = MenuBarPreferences.display
     @State private var hidesWhenDisconnected = MenuBarPreferences.hidesWhenDisconnected
+    @State private var speakersWhenNotWorn = false
+    @State private var resumesPlayback = false
 
     private var status: BudsStatus { bluetooth.status }
     private var tint: Color { .accentColor }
@@ -56,6 +58,10 @@ struct DashboardView: View {
             .padding(.vertical, 10)
             .padding(.horizontal, 8)
             .frame(width: DetailLayout.width)
+            .onAppear {
+                speakersWhenNotWorn = bluetooth.wearRouter.isEnabled
+                resumesPlayback = bluetooth.wearRouter.resumesPlayback
+            }
         }
     }
 
@@ -170,6 +176,30 @@ struct DashboardView: View {
 
     @ViewBuilder
     private var appRows: some View {
+        // The 1st-gen Buds don't push their placement when it changes.
+        if bluetooth.connectedModel?.usesLegacyProtocol == false {
+            row("Switch to Mac speakers", subtitle: "When neither earbud is worn",
+                icon: "speaker.wave.2.fill", color: .pink) {
+                Toggle("", isOn: Binding(
+                    get: { speakersWhenNotWorn },
+                    set: { speakersWhenNotWorn = $0; bluetooth.wearRouter.isEnabled = $0 }
+                ))
+                .labelsHidden().toggleStyle(.switch).controlSize(.small)
+            }
+            // Needs osascript, which the sandboxed build can't use for this.
+            #if !APPSTORE
+            row("Resume playback", subtitle: "When you take both earbuds out",
+                icon: "play.fill", color: .purple) {
+                Toggle("", isOn: Binding(
+                    get: { resumesPlayback },
+                    set: { resumesPlayback = $0; bluetooth.wearRouter.resumesPlayback = $0 }
+                ))
+                .labelsHidden().toggleStyle(.switch).controlSize(.small)
+            }
+            .disabled(!speakersWhenNotWorn)
+            .opacity(speakersWhenNotWorn ? 1 : 0.45)
+            #endif
+        }
         row("Menu bar shows", icon: "menubar.rectangle", color: .gray) {
             Menu {
                 ForEach(MenuBarDisplay.allCases) { option in

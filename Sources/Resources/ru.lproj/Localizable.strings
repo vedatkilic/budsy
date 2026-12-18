@@ -180,3 +180,9 @@
 "Budsy %@ is available" = "Доступна версия Budsy %@";
 "Download update" = "Загрузить обновление";
 "Budsy is up to date." = "У вас последняя версия Budsy.";
+
+/* Audio output */
+"Switch to Mac speakers" = "Переключать на динамики Mac";
+"When neither earbud is worn" = "Когда оба наушника сняты";
+"Resume playback" = "Возобновлять воспроизведение";
+"When you take both earbuds out" = "Когда вы снимаете оба наушника";

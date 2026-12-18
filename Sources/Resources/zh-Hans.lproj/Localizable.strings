@@ -180,3 +180,9 @@
 "Budsy %@ is available" = "Budsy %@ 现已推出";
 "Download update" = "下载更新";
 "Budsy is up to date." = "Budsy 已是最新版本。";
+
+/* Audio output */
+"Switch to Mac speakers" = "切换到 Mac 扬声器";
+"When neither earbud is worn" = "两只耳机均未佩戴时";
+"Resume playback" = "继续播放";
+"When you take both earbuds out" = "取下两只耳机时";

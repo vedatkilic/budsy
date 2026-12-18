@@ -180,3 +180,9 @@
 "Budsy %@ is available" = "Budsy %@ is available";
 "Download update" = "Download update";
 "Budsy is up to date." = "Budsy is up to date.";
+
+/* Audio output */
+"Switch to Mac speakers" = "Switch to Mac speakers";
+"When neither earbud is worn" = "When neither earbud is worn";
+"Resume playback" = "Resume playback";
+"When you take both earbuds out" = "When you take both earbuds out";

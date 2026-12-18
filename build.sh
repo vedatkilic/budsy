@@ -13,6 +13,7 @@ swiftc -parse-as-library \
   -sdk "$SDK_PATH" \
   -framework IOBluetooth \
   -framework CoreBluetooth \
+  -framework CoreAudio \
   -framework ServiceManagement \
   -framework AppKit \
   -framework SwiftUI \
@@ -25,6 +26,8 @@ swiftc -parse-as-library \
   Sources/Firmware/FirmwareBinary.swift \
   Sources/Firmware/FirmwareCatalog.swift \
   Sources/Firmware/FirmwareUpdater.swift \
+  Sources/Audio/PlaybackResumer.swift \
+  Sources/Audio/WearAudioRouter.swift \
   Sources/Bluetooth/CRC16.swift \
   Sources/Bluetooth/MessageId.swift \
   Sources/Bluetooth/SppMessage.swift \

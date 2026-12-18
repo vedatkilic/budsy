@@ -37,6 +37,9 @@ gestures, find-my-earbuds, and more — without leaving your menu bar.
 - **About / Diagnostics** — software version, serial numbers, earbud fit test,
   and a copyable connection log for bug reports. The app also logs to the
   unified log under the `com.nivorbit.budsy` subsystem (Console.app).
+- **Mac speakers when not worn** — moves the Mac's sound to its speakers
+  while neither earbud is in your ears, and back when one is. Can be turned off.
+  Optionally also restarts the video the earbuds paused on their way out.
 - **Auto-connect** when the buds connect, and **Launch at login**.
 - **Localized** in 11 languages — follows your Mac's language.
 

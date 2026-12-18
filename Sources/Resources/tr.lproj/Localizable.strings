@@ -180,3 +180,9 @@
 "Budsy %@ is available" = "Budsy %@ yayında";
 "Download update" = "Güncellemeyi indir";
 "Budsy is up to date." = "Budsy güncel.";
+
+/* Audio output */
+"Switch to Mac speakers" = "Mac hoparlörlerine geç";
+"When neither earbud is worn" = "Hiçbir kulaklık takılı değilken";
+"Resume playback" = "Oynatmayı sürdür";
+"When you take both earbuds out" = "Her iki kulaklığı da çıkardığında";

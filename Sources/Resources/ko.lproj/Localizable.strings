@@ -180,3 +180,9 @@
 "Budsy %@ is available" = "Budsy %@ 사용 가능";
 "Download update" = "업데이트 다운로드";
 "Budsy is up to date." = "Budsy가 최신 버전입니다.";
+
+/* Audio output */
+"Switch to Mac speakers" = "Mac 스피커로 전환";
+"When neither earbud is worn" = "양쪽 이어버드를 모두 착용하지 않았을 때";
+"Resume playback" = "재생 이어하기";
+"When you take both earbuds out" = "양쪽 이어버드를 모두 뺄 때";
