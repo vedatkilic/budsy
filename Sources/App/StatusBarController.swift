@@ -29,6 +29,11 @@ final class StatusBarController {
     private let launchDate = Date()
     private var lastConnected = false
     private var lastStatus = BudsStatus()
+    /// True while `refreshStatusItem` runs. AppKit saves the item's visibility
+    /// to `UserDefaults` inside the `isVisible` setter, which calls the defaults
+    /// observer before `isVisible` reads the new value, so without this the two
+    /// call each other until the stack overflows.
+    private var isRefreshing = false
 
     init(bluetooth: BluetoothManager) {
         self.bluetooth = bluetooth
@@ -412,7 +417,9 @@ final class StatusBarController {
     }
 
     private func refreshStatusItem() {
-        guard let item = statusItem, let button = item.button else { return }
+        guard !isRefreshing, let item = statusItem, let button = item.button else { return }
+        isRefreshing = true
+        defer { isRefreshing = false }
 
         // Never hide while the panel is up (the user would lose its anchor) or
         // during the first seconds after launch (the launch panel anchors
